@@ -6,3 +6,16 @@ nav:
 asciidoc:
   attributes:
     page-role: book
+
+ext:
+  collector:
+  - clean:
+      dir: ./collected-examples
+    run:
+      # Command is run from worktree root, not component root
+      command: ./antora-book/scripts/collect-examples
+    scan:
+      dir: ./collected-examples/
+      into: modules/appendix/examples/
+  - clean:
+      dir: ./collected-examples

@@ -39,5 +39,10 @@
   hljs.registerLanguage('yaml', require('highlight.js/lib/languages/yaml'))
   ;[].slice.call(document.querySelectorAll('pre code.hljs[data-lang]')).forEach(function (node) {
     hljs.highlightBlock(node)
+    node.querySelectorAll('.hljs-comment').forEach((comment) => {
+      const text = comment.textContent
+      comment.classList.toggle('comment-block', text.startsWith('/*'))
+      comment.classList.toggle('comment-line', text.startsWith('//'))
+    })
   })
 })()

@@ -5,6 +5,23 @@
   font-style: italic;
 }
 
+/* custom comment formatting */
+.hljs-comment {
+  background-color: yellow;
+  box-shadow: 5px 5px 5px gray;
+}
+
+.hljs-comment.comment-line {
+  /* float: right; */
+  padding: 3px;
+}
+
+.hljs-comment.comment-block {
+  display: inline-block;
+  padding: 0.5em;
+  margin-bottom: 1em;
+}
+
 .hljs-keyword,
 .hljs-selector-tag,
 .hljs-subst {

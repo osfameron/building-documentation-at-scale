@@ -1,0 +1,4 @@
+#!/bin/bash
+
+rsync -lrv --exclude=node_modules packages/ antora-book/collected-examples/
+tree antora-book/collected-examples

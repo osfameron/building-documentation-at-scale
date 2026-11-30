@@ -4,6 +4,7 @@ site:
 
 antora:
   extensions:
+    - '@antora/collector-extension'
     - require: ../packages/antora-terms/lib/extension.js
       data:
         styles:
@@ -11,6 +12,8 @@ antora:
           Acorn Runner: "Acorn Runner"
 
 asciidoc:
+  extensions:
+    - ../packages/include-comby/lib/extension.js
   attributes:
     page-pagination: true
     tex-name: '*T~E~X*'

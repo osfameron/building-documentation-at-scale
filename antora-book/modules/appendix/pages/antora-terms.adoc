@@ -1,0 +1,38 @@
+= Antora Terms
+
+[source,javascript]
+----
+include::example$antora-terms/lib/extension.js[comby='module.exports.register = function (:[rest]) {:[body]}',tags=!inner]
+----
+
+[source,javascript]
+----
+include::example$antora-terms/lib/extension.js[comby='function transform (:[attrs]) {:[body]}']
+----
+
+[source,javascript]
+----
+include::example$antora-terms/lib/extension.js[comby="this.on('beforeProcess', :[rest])"]
+----
+
+[source,javascript]
+----
+include::example$antora-terms/lib/extension.js[comby="this.on('documentsConverted', :[rest])"]
+----
+
+[source,javascript]
+----
+include::example$antora-terms/lib/extension.js[tags=preserve-case]
+----
+
+[source,javascript]
+----
+include::example$antora-terms/lib/extension.js[comby="const collectTerms :[rest]"]
+----
+
+And...
+
+[source,javascript]
+----
+include::example$antora-terms/lib/asciidoc/collect-terms.js[]
+----

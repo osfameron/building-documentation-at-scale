@@ -1,6 +1,6 @@
 * xref:intro:ai-statement.adoc[]
 
-.Distributed Docs. Dealing with the complexity of how your docs are modelled
+.1. Distributed Docs. Dealing with the complexity of how your docs are modelled
 * xref:playbook:intro.adoc[]
 ** Simple sites
 ** Colocation in monorepo vs multiple repos
@@ -12,7 +12,7 @@
 *** visualising your playbook relationships
 ** Generating the playbook with diffs
 
-.Spot the Difference (how we can group similar-but-different sets of docs)
+.2. Spot the Difference (how we can group similar-but-different sets of docs)
 * by components
 * by module
 * by version
@@ -20,11 +20,11 @@
 * tab sets
 * How do these different categorisation options affect how we use version control to keep these differences in sync?
 
-.Navigation
+.3. Navigation
 * IA for all these products you now have.
 * contextual navigation
 
-.Some classic problems
+.4. Some classic problems
 * xref:misc:renaming.adoc[Renaming things]
 ** terms. stylisation. indexing. linking.
 ** page-aliases again?
@@ -67,4 +67,7 @@
 ** blog
 ** slides
 ** CV
+
+.Appendix A: Extensions
+* xref:appendix:antora-terms.adoc[]
 
