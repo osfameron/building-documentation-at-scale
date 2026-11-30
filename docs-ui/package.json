@@ -21,7 +21,7 @@
   ],
   "devDependencies": {
     "@asciidoctor/core": "~2.2",
-    "@fontsource/crimson-pro": "~4.5",
+    "@fontsource/besley": "~4.5",
     "@fontsource/roboto-mono": "~4.5",
     "@vscode/gulp-vinyl-zip": "~2.5",
     "autoprefixer": "~9.7",
