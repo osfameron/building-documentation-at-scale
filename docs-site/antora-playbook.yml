@@ -10,12 +10,16 @@ antora:
         styles:
           TeX: '*T~E~X*'
           Acorn Runner: "Acorn Runner"
+          TODO: '#TODO#'
 
 asciidoc:
   extensions:
     - ../packages/include-comby/lib/extension.js
+    - asciidoctor-kroki
   attributes:
     page-pagination: true
+    kroki-fetch-diagram: true
+
     tex-name: '*T~E~X*'
 
 content:

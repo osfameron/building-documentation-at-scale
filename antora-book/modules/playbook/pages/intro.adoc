@@ -1,11 +1,176 @@
 = The Playbook
 
+////
+** Simple sites
+** Colocation in monorepo vs multiple repos
+** Branches
+** start_paths 
+*** for multiple content sources
+*** or shared dev repos
+** many-to-many nature
+*** visualising your playbook relationships
+** Generating the playbook with diffs
+////
+
 The Playbook is absolutely key to understanding an Antora project, and getting the full power and potential out of the system.
 
 It's just a single, hierarchical file, that contains the configuration file that Antora uses to build your project.
 It's conceptually very simple, but like any configuration file or manifest of contents, it can become unwieldy and hard to read as your requirements develop.
 
-The biggest challenge is that the Playbook is the *entry-point* into your project:
-it's where you start, and to understand what it means, you will then need to drill down into your project, which might be distributed across many Git repos.
-
 Understanding the Playbook is so central to the experience of using Antora that we'll spend a whole chapter looking into how to read it, how we can use it to model the emergent complexity of a docs site as it evolves.
+
+
+== Decoding the Playbook
+
+The Playbook is the *entry-point* into your project:
+it's the first place you should look to understand what's built, and how it's arranged.
+
+But it's *only* the starting point: to fully understand what it means, you will then need to drill down into your project, which might be distributed across many Git repos.
+
+Let's look at a simple example, and then progressively complicate it.
+
+
+=== One to One?
+
+At its simplest, the Playbook doesn't need to complicate anything.
+
+.antora-playbook.yml (simple)
+[source,yml]
+----
+site:
+  title: Simple example
+
+content:
+  sources:
+
+  - url: https://example.com/git/docs-foo
+    branches: [release/2.0, release/1.0]
+
+  - url: https://example.com/git/docs-bar
+    branches: [release/1.0]
+
+  - url: https://example.com/git/docs-baz
+    branches: [main]
+----
+
+Looking at this, we might expect this to map to 3 components, and 4 component versions:
+
+`foo` ::
+  * version 2.0
+  * version 1.0
+
+`bar` ::
+  * version 1.0
+
+`baz` ::
+  * with no version
+
+
+It's very likely that this configuration does in fact map to something similar (and *possible* that it's exactly that) but that's not guaranteed.
+
+Rather, we have to follow:
+
+* The Git repo location (e.g https://example.com/git/docs-foo)
+* Each branch in turn (e.g. `release/2.0`)
+
+And then look at the antora.yml configuration for that component:
+
+.antora.yml for docs-foo release/1.0
+[source,yml]
+----
+name: foo
+version: '1.0'
+title: Docs for the Foo Project
+----
+
+It's the `name` and `version` fields here that determine how the component version is addressed.
+
+Their resemblance to the Git repo name and branch are *conventional*.
+
+It's possible for them to diverge for multiple reasons:
+
+* either the Git repo or the component has been renamed, and its counterpart hasn't yet caught up.
+* the Git repo may belong to a dev team with different conventions:
+** the repo name may be long or unwieldy, where we know the component name will be visible in URLs, so might prefer something short and memorable
+** the dev team may have different conventions for versioning (perhaps the `achilles` branch is named after an internal Project Achilles that later became version 1.0)
+** the dev team may have a different release cycle than docs (perhaps their branch `1.0` contains *pre-release* content, while docs should only publish content at a given tag)
+* the repo name may be more generic (with a `start_path` to a specific project, which has a specifically named component)
+* the conventions for how to name the Git branch might change (`release/1.0` vs `1.0` or similar)
+
+
+== Many to Many
+
+Let's look at a more complicated example:
+
+.antora-playbook.yml (many to many)
+[source,yml]
+----
+site:
+  title: Many-to-many example
+
+content:
+  sources:
+
+  - url: https://example.com/git/docs-foo
+    branches: [release/2.0, release/1.0]
+
+  - url: https://example.com/git/docs-bar
+    branches: [release/1.0, cloud]
+
+  - url: https://example.com/git/docs-cloud
+    branches: [main]
+----
+
+This might map to:
+
+`foo` ::
+  * version 1.0 only (the repo doesn't have a `release/2.0 branch`)
+
+`bar` ::
+  * version 1.0
+
+`cloud` ::
+  * with no version, generated from *two* sources
+  * docs-cloud (branch `main``)
+  * docs-bar (branch `cloud`)
+
+So you can see that:
+
+* one repo might contain sources for multiple components
+* one component-version might be composed of multiple sources
+* a declared branch in the sources may not match anything
+
+
+=== How Antora merges multiple content sources
+
+...
+
+=== Why?
+
+The key principle of this power is that content should be stored where it is most useful:
+
+* if a 3rd party team of engineers will maintain some sources in their code repo (perhaps auto-generated from their manpages) then it makes sense for this to live in their own repository.
+* but it may make sense for the docs team to maintain the *rest* of the documentation in a repo they manage themselves.
+
+* We might want to maintain similar-but-different material in parallel locations.
+This could allow us to use e.g. Git tools to keep that content in sync judiciously.
+
+(fill in some details of this.)
+((TODO)) Look at this with branches vs paths vs repos (e.g. this relates to the "Spot the Difference" thread)
+
+[mermaid, target=flow-diagram, format=svg, theme=neutral]
+----
+flowchart LR
+    subgraph barRepo["Repository: docs-bar"]
+        barRelease["branch: release/1.0"]
+        barCloud["branch: cloud"]
+    end
+
+    subgraph cloudRepo["Repository: docs-cloud"]
+        cloudMain["branch: main"]
+    end
+
+    barRelease -->|"antora.yml"| bar["bar · version 1.0"]
+    barCloud -->|"antora.yml"| cloud["cloud · unversioned"]
+    cloudMain -->|"antora.yml"| cloud
+----

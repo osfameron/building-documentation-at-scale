@@ -17,6 +17,7 @@
     "antora": "3.2.2"
   },
   "dependencies": {
-    "@antora/collector-extension": "^1.0.3"
+    "@antora/collector-extension": "^1.0.3",
+    "asciidoctor-kroki": "0.18.1"
   }
 }
